@@ -1,0 +1,38 @@
+services:
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_rental
+    restart: always
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  postgres:
+    image: postgres:13
+    container_name: postgres_rental
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: abdalmjed
+      POSTGRES_DB: rental_system
+      POSTGRES_PASSWORD: "08TEFGnMhn6u7ug0tQKT8OoutR6qxzPP"
+    volumes:
+      - ecommerce_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+volumes:
+  ecommerce_data:
+  pgdata:
+  pgadmin-data:
+
+networks:
+  app-network:
+    driver: bridge
